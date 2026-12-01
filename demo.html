@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence review · DFC-001</title>
+<style>
+:root{color-scheme:light;--ink:#1c2430;--muted:#5b6675;--line:#e3e7ec;--bg:#f4f6f8;--card:#fff;--accent:#1f5f8b;--ok:#1d6b45;--okbg:#e6f3ec;--warn:#9a4a07;--warnbg:#fdf0e3;--calc:#2f4f86;--calcbg:#e9eef8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.topbar{background:#1c2430;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 28px;font-size:14px}
+.topbar b{font-weight:600;letter-spacing:.01em}.stamp{background:#fdf0e3;color:var(--warn);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.views{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);padding:0 28px}
+.views button{font:inherit;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;cursor:pointer}
+.views button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
+main{max-width:1120px;margin:auto;padding:24px 28px 40px}
+h1{font-size:24px;font-weight:650;letter-spacing:-.01em;margin:0 0 4px}h2{font-size:15px;font-weight:600;margin:0}
+.sub{margin:0 0 16px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 16px}
+.card>header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:500;padding:7px 14px;border:1px solid #cfd6de;border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.mode{display:inline-flex;border:1px solid #cfd6de;border-radius:8px;overflow:hidden;background:#fff}
+.mode button{border:0;border-radius:0;border-right:1px solid #cfd6de}.mode button:last-child{border-right:0}
+.mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+#runClaude,#approve{background:var(--accent);border-color:var(--accent);color:#fff}
+.result{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border-left:4px solid var(--ok)}
+.result.bad{border-left-color:var(--warn)}
+#status{font-weight:600;font-size:16px;color:var(--ok)}#status.bad{color:var(--warn)}#detail{margin:2px 0 0;color:var(--muted)}
+#amount{margin:0;font-size:28px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amountlabel{font-size:12px;color:var(--muted);text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:9px 16px;border-bottom:1px solid var(--line)}
+td{padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+td.id{font-weight:600;color:var(--muted);width:44px}.uses{display:block;font-size:12px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.SOURCE,.okp{background:var(--okbg);color:var(--ok)}.CALCULATED{background:var(--calcbg);color:var(--calc)}.INFERENCE,.warnp{background:var(--warnbg);color:var(--warn)}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:16px}.evidence .card{margin:0}
+figure{margin:0;padding:12px 16px 16px}figcaption{font-size:13px;margin-bottom:8px;color:var(--muted)}figcaption strong{color:var(--ink)}
+figure img,.policy img{display:block;width:100%;height:auto;max-height:110px;object-fit:contain;object-position:top left;border:1px solid var(--line);border-radius:6px}
+a{color:var(--accent);text-decoration:none;font-weight:500}a:hover{text-decoration:underline}
+.policy{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;padding:16px}.policy p{margin:4px 0 8px;color:var(--muted)}.policy img{max-width:340px;max-height:none}
+.links{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.actions{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+details{margin-top:14px;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.applicant{max-width:720px;margin:auto}
+.applicant .total{padding:20px}.total .label{color:var(--muted);font-size:14px}.total .big{font-size:34px;font-weight:650;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.line p{margin:0}.line .why{color:var(--muted);font-size:14px;margin-top:2px}
+.disputebar{padding:14px 20px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#aState{font-size:13px;color:var(--muted)}
+.notice{background:var(--warnbg);border:1px solid #f3d2ad;border-radius:10px;padding:14px 18px;color:#4a2b0b}
+@media(max-width:700px){main{padding:16px}.evidence,.policy{grid-template-columns:1fr}.topbar,.views{padding-left:16px;padding-right:16px}td{padding:8px 10px}.result{flex-direction:column;align-items:flex-start}}
+</style>
+<div class="topbar"><b>Evidence review · Mortgage income</b><span class="stamp">SYNTHETIC DATA · CASE DFC-001 · NOT A REAL BORROWER</span></div>
+<nav class="views" aria-label="Who is looking"><button data-view="reviewer">Case worker</button><button data-view="applicant">Applicant</button></nav>
+<main>
+<section id="applicantView" class="applicant" hidden>
+<h1>How we worked out your income</h1>
+<p class="sub">Each line links to the document it comes from.</p>
+<div class="card">
+<div class="total"><div class="label">Monthly income we counted</div><div class="big" id="aAmount"></div></div>
+<div class="line"><span class="mark okp">✓</span><div><p><strong>Counted:</strong> net pay <span id="aNet"></span> from your March payslip</p><p class="why">Matches the salary credit on 30 March. <a id="aSlip">See the line</a></p></div></div>
+<div class="line"><span class="mark warnp">–</span><div><p><strong>Not counted:</strong> <span id="aExp"></span> travel reimbursement</p><p class="why">Expense refunds are not income under the bank’s published criteria (§ 2.1.1). <a id="aPolicy">See the rule</a></p></div></div>
+<div class="disputebar"><button id="dispute">This is wrong: the €380 is part of my salary</button><span id="aState" aria-live="polite"></span></div>
+</div>
+<div id="reopened" class="notice" hidden></div>
+</section>
+<section id="reviewerView">
+<div class="row" style="margin-bottom:16px"><div><h1>Income check: March payslip</h1><p class="sub" style="margin:0">The memo writer gets a figure and an evidence record. Choose what it passes on.</p></div>
+<div class="row" style="gap:8px"><button id="runClaude" hidden>Write memo with Claude</button>
+<nav class="mode" aria-label="Memo handoff"><button data-mode="correct">Evidence intact</button><button data-mode="changed">Amount changed</button><button data-mode="missing">Evidence dropped</button></nav></div></div>
+<p id="claudeStatus" class="sub" role="status" hidden></p>
+<section class="card result" id="resultCard" aria-live="polite"><div><div id="status"></div><p id="detail"></p></div><div><div class="amountlabel">Figure in memo</div><p id="amount"></p></div></section>
+<div class="card"><header><h2>Memo statements</h2><span class="uses" style="margin:0">Every statement is typed and points to what it uses</span></header>
+<table><thead><tr><th></th><th>Type</th><th>Statement</th><th>Status</th></tr></thead><tbody id="stmts"></tbody></table></div>
+<div class="evidence">
+<div class="card"><figure><figcaption><strong>Payslip</strong> (synthetic) · <a id="slip">Open page 1</a></figcaption><img id="slipImage" alt="Payslip excerpt highlighting net salary, reimbursement, and payout"></figure></div>
+<div class="card"><figure><figcaption><strong>Bank statement</strong> (synthetic) · <a id="deposit">Open page 1</a></figcaption><img id="depositImage" alt="Bank statement excerpt highlighting salary and expense credits"></figure></div>
+</div>
+<section class="card policy" style="margin-top:16px">
+<div><h2>Why €380 is excluded</h2><p>ING criteria § 2.1.1 list expense reimbursements as ineligible income.</p><img id="policyImage" alt="ING policy excerpt highlighting Spesen"></div>
+<div class="links"><a id="policy">Open rule · page 5</a><a href="https://www.ing.de/dokumente/partner/baufinanzierung_antrag_ohne_logo/" target="_blank" rel="noopener">Blank application form</a></div>
+</section>
+<div class="actions"><button id="approve">Record reviewer confirmation</button><span id="review" aria-live="polite">Review pending</span></div>
+<details><summary>Audit record</summary><pre id="audit"></pre></details>
+</section>
+</main>
+<script>
+const data = __CASE_DATA__;
+const show = id => document.getElementById(id);
+const euro = cents => new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(cents/100);
+for (const [id,source] of Object.entries(data.sources)) {
+  show(id).href = (source.file === "ING_Herauslagekriterien.pdf" ? "https://www.ing.de/dokumente/partner/herauslagekriterien/" : "documents/" + source.file) + "#page=" + source.page; // ING PDFs linked, not redistributed
+  show(id).target = "_blank";
+  show(id).rel = "noopener";
+  show(id+"Image").src = source.image;
+}
+const original = {id:"INCOME-01", amount:data.payout-data.reimbursement};
+const decisions = {};
+let mode;
+let claudeMemo = null;
+let disputed = false;
+// Memo statements. "uses" = the statements or sources a statement is derived from; a dispute reopens everything downstream.
+// ponytail: five hand-built statements for one case; generate from the memo agent's output once there is more than one case.
+const RATE = 0.35; // illustrative affordability ratio, NOT an ING rule
+const statements = [
+  {id:"S1", type:"SOURCE", uses:["slip"], text:()=>`Payslip (March): net pay ${euro(data.net)}, travel reimbursement ${euro(data.reimbursement)}.`},
+  {id:"S2", type:"SOURCE", uses:["deposit"], text:()=>`Bank statement: salary credit ${euro(data.salaryDeposit)} on 30 Mar, expense credit ${euro(data.expenseDeposit)} on 31 Mar`},
+  {id:"S3", type:"CALCULATED", uses:["S1","S2","policy"], memo:true, text:m=>`Eligible income = ${euro(data.payout)} payout − ${euro(data.reimbursement)} reimbursement = ${Number.isInteger(m.amount)?euro(m.amount):"—"} (ING § 2.1.1).`},
+  {id:"S4", type:"CALCULATED", uses:["S3"], text:m=>`Illustrative max. monthly rate at ${RATE*100}% of S3: ${Number.isInteger(m.amount)?euro(Math.round(m.amount*RATE)):"—"} (demo ratio, not ING policy).`},
+  {id:"S5", type:"INFERENCE", uses:["S1"], text:()=>"“Income is stable.” One month of evidence cannot support this. A case worker must decide."},
+];
+const downstream = root => { const out = new Set([root]); let grew = true;
+  while (grew) { grew = false; for (const s of statements) if (!out.has(s.id) && s.uses.some(u=>out.has(u))) { out.add(s.id); grew = true; } }
+  out.delete(root); return [...out]; };
+const reopenedByDispute = () => disputed ? downstream("S1") : [];
+function statementRows(memo, verified) {
+  const reopened = reopenedByDispute();
+  show("stmts").innerHTML = "";
+  for (const s of statements) {
+    const li = document.createElement("tr");
+    const state = reopened.includes(s.id) || (disputed && s.id==="S1") ? ["Reopened by dispute", true]
+      : s.type==="INFERENCE" ? ["Needs a person", true]
+      : s.memo && !verified ? ["Does not match evidence", true]
+      : ["Verified", false];
+    li.innerHTML = `<td class="id">${s.id}</td><td><span class="pill ${s.type}">${s.type[0]+s.type.slice(1).toLowerCase()}</span></td><td>${s.text(memo)}<span class="uses">uses ${s.uses.join(", ")}</span></td><td><span class="pill ${state[1]?"warnp":"okp"}">${state[0]}</span></td>`;
+    show("stmts").append(li);
+  }
+}
+function renderApplicant() {
+  show("aAmount").textContent = euro(original.amount);
+  show("aNet").textContent = euro(data.net);
+  show("aExp").textContent = euro(data.reimbursement);
+  for (const [a,id] of [["aSlip","slip"],["aPolicy","policy"]]) { show(a).href = show(id).href; show(a).target="_blank"; }
+  show("dispute").disabled = disputed;
+  show("aState").textContent = disputed ? "Dispute recorded " + disputed.time.slice(0,16).replace("T"," ") + " UTC" : "";
+  show("reopened").hidden = !disputed;
+  if (disputed) show("reopened").innerHTML = `<strong>Dispute received.</strong> Your dispute is attached to source line S1. `
+    + `It reopens ${downstream("S1").join(", ")}, the figures that depend on it. A case worker must re-check them and record a reason before any decision uses them. `
+    + `S2 (bank statement) is unaffected. Your documents are unchanged (payslip SHA-256 ${data.sources.slip.sha256.slice(0,12)}…).`;
+}
+function setView(v) {
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
+  show("applicantView").hidden = v!=="applicant";
+  show("reviewerView").hidden = v!=="reviewer";
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+show("dispute").onclick=()=>{ disputed = {by:"applicant", line:"S1", claim:"€380 is part of salary", time:new Date().toISOString()}; renderApplicant(); render(mode); };
+function render(next) {
+  mode = next;
+  const memo = next==="claude" ? claudeMemo : {amount:next==="changed" ? data.payout : original.amount,
+                evidence:next==="missing" ? null : original.id};
+  const reconciles = original.amount===data.net && original.amount===data.salaryDeposit && data.reimbursement===data.expenseDeposit;
+  const verified = reconciles && memo.evidence===original.id && memo.amount===original.amount;
+  const why = !memo.evidence ? "The memo lost the evidence record. Route it back for review." :
+    !reconciles ? "The payslip and bank deposits do not reconcile. Route the case for review." :
+    !verified ? "The memo figure or evidence ID differs from the verified record. The original evidence supports "+euro(original.amount)+"." :
+    "The payout includes an expense reimbursement. The recorded rule excludes it from income for this pay period.";
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===next)));
+  show("status").className = verified && !disputed ? "" : "bad"; show("resultCard").classList.toggle("bad", !(verified && !disputed));
+  show("status").textContent = disputed ? "Applicant dispute open: S3–S5 reopened" : verified ? "Evidence matches the memo" : "Flagged for review";
+  show("detail").textContent = why;
+  show("amount").textContent = Number.isInteger(memo.amount) ? euro(memo.amount) : "No amount";
+  statementRows(memo, verified);
+  const open = !verified || !!disputed;
+  show("approve").disabled = open || !!decisions[next];
+  show("review").textContent = decisions[next] ? "Confirmed by demo reviewer" : disputed ? "Confirmation blocked: applicant dispute open" : verified ? "Review pending" : "Confirmation blocked";
+  const sources = Object.fromEntries(Object.entries(data.sources).map(([id, {file,page,bounds,sha256}])=>[id,{file,page,bounds,sha256}]));
+  show("audit").textContent = JSON.stringify({case:data.case,record:original.id,writer:next==="claude"?"Claude via headless adapter":"Simulated agent",memo,rule:data.rule,
+    calculation:{payout:data.payout,reimbursement:data.reimbursement,eligibleCents:original.amount},
+    sources,verification:verified?"matched":"flagged",reason:why,dispute:disputed||null,
+    reopened:disputed?downstream("S1"):[],statements:statements.map(({id,type,uses})=>({id,type,uses})),review:decisions[next]??null},null,2);
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>render(b.dataset.mode));
+show("approve").onclick=()=>{
+  decisions[mode]={reviewer:"Demo reviewer",action:"confirm evidence check",time:new Date().toISOString()};
+  render(mode);
+};
+if (location.protocol === "http:") {
+  const button = show("runClaude");
+  const progress = show("claudeStatus");
+  button.hidden = false;
+  button.onclick = async () => {
+    button.disabled = true;
+    progress.hidden = false;
+    progress.textContent = "Claude is reading the synthetic evidence…";
+    try {
+      const response = await fetch("/api/claude", {method:"POST"});
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      claudeMemo = result.memo;
+      delete decisions.claude;
+      render("claude");
+      progress.textContent = "Live Claude result. The local verifier checked the amount and evidence ID.";
+    } catch (error) {
+      progress.textContent = "Claude unavailable. " + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+const args = new URLSearchParams(location.search);
+const modeArg = args.get("memo");
+if (args.get("dispute")==="1") disputed = {by:"applicant", line:"S1", claim:"€380 is part of salary", time:new Date().toISOString()};
+render(["correct","changed","missing"].includes(modeArg) ? modeArg : "correct");
+renderApplicant();
+setView(args.get("view")==="applicant" ? "applicant" : "reviewer");
+</script>
+</html>
